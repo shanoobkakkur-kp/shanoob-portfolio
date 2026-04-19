@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shanoob Kizhuparapurath — Procurement Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F4EF;
+    --dark: #1A1A18;
+    --blue: #1B4FD8;
+    --blue-light: #EEF2FF;
+    --muted: #6B6B67;
+    --border: rgba(26,26,24,0.1);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 3rem;
+    background: rgba(247,244,239,0.9);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .logo { font-family: 'DM Serif Display', serif; font-size: 18px; letter-spacing: -0.02em; }
+  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 400; transition: color 0.2s; }
+  nav ul a:hover { color: var(--dark); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 3rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-content { max-width: 680px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--blue-light); color: var(--blue);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 100px; margin-bottom: 2rem;
+  }
+  .hero-tag span { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero h1 em { font-style: italic; color: var(--blue); }
+  .hero p {
+    font-size: 18px; color: var(--muted); font-weight: 300; max-width: 520px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--dark); color: var(--cream);
+    padding: 14px 28px; border-radius: 100px;
+    font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--blue); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--border); color: var(--dark);
+    padding: 14px 28px; border-radius: 100px;
+    font-size: 14px; font-weight: 400; text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--dark); transform: translateY(-2px); }
+  .hero-deco {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 340px; height: 340px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue-light) 0%, rgba(27,79,216,0.08) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 120px; color: rgba(27,79,216,0.15);
+    user-select: none;
+    animation: fadeUp 1s 0.4s ease both;
+  }
+  @keyframes fadeUp { from { opacity:0; transform: translateY(24px); } to { opacity:1; transform: translateY(0); } }
+
+  /* METRICS */
+  .metrics-bar {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: white;
+  }
+  .metrics-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    divide-x: 1px solid var(--border);
+  }
+  .metric {
+    padding: 2.5rem 2rem;
+    border-right: 1px solid var(--border);
+    text-align: center;
+  }
+  .metric:last-child { border-right: none; }
+  .metric .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem; color: var(--blue);
+    line-height: 1; margin-bottom: 0.5rem;
+  }
+  .metric .lbl { font-size: 13px; color: var(--muted); }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--blue); margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.02em; line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { font-size: 17px; color: var(--muted); font-weight: 300; line-height: 1.85; margin-bottom: 1.2rem; }
+  .about-card {
+    background: white; border-radius: 20px; padding: 2.5rem;
+    border: 1px solid var(--border);
+  }
+  .about-card .avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: var(--blue); color: white;
+    font-family: 'DM Serif Display', serif; font-size: 28px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+  }
+  .about-card h3 { font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+  .about-card .role { font-size: 13px; color: var(--muted); margin-bottom: 1.5rem; }
+  .about-card .info-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 13px; color: var(--muted); }
+  .about-card .info-row svg { flex-shrink: 0; }
+
+  /* EXPERIENCE */
+  #experience { background: white; }
+  .exp-list { display: flex; flex-direction: column; gap: 0; }
+  .exp-item {
+    display: grid; grid-template-columns: 200px 1fr;
+    gap: 3rem; padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-date { font-size: 13px; color: var(--muted); padding-top: 4px; }
+  .exp-body h3 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+  .exp-body .company { font-size: 14px; color: var(--blue); margin-bottom: 0.75rem; font-weight: 500; }
+  .exp-body p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .skill-card {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+  .skill-card .icon { font-size: 22px; margin-bottom: 0.75rem; }
+  .skill-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .skill-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  /* CONTACT */
+  #contact { background: var(--dark); color: var(--cream); }
+  #contact .section-label { color: rgba(27,79,216,0.8); }
+  #contact .section-title { color: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-text p { font-size: 17px; color: rgba(247,244,239,0.6); font-weight: 300; line-height: 1.85; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(247,244,239,0.05); border: 1px solid rgba(247,244,239,0.1);
+    border-radius: 14px; padding: 1.2rem 1.5rem;
+    text-decoration: none; color: var(--cream);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .contact-link:hover { background: rgba(27,79,216,0.2); border-color: var(--blue); }
+  .contact-link .link-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: rgba(247,244,239,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .contact-link .link-body .link-label { font-size: 11px; color: rgba(247,244,239,0.4); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+  .contact-link .link-body .link-value { font-size: 14px; font-weight: 500; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-size: 12px; color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: var(--cream);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-deco { display: none; }
+    .metrics-inner { grid-template-columns: repeat(2, 1fr); }
+    .metric { border-right: none; border-bottom: 1px solid var(--border); }
+    section { padding: 4rem 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">SK</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag"><span></span> Open to opportunities</div>
+    <h1>Procurement <em>Manager</em> based in Doha, Qatar</h1>
+    <p>7+ years driving cost savings, managing vendor relationships, and negotiating winning contracts across the GCC market.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Get in touch</a>
+      <a href="#experience" class="btn-outline">View experience</a>
+    </div>
+  </div>
+  <div class="hero-deco">SK</div>
+</div>
+
+<div class="metrics-bar">
+  <div class="metrics-inner">
+    <div class="metric">
+      <div class="num">7+</div>
+      <div class="lbl">Years of experience</div>
+    </div>
+    <div class="metric">
+      <div class="num">100+</div>
+      <div class="lbl">Vendors managed</div>
+    </div>
+    <div class="metric">
+      <div class="num">30%+</div>
+      <div class="lbl">Avg. cost savings</div>
+    </div>
+    <div class="metric">
+      <div class="num">50+</div>
+      <div class="lbl">Contracts won</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">About me</div>
+        <h2 class="section-title">Building value through smart procurement</h2>
+        <p>I'm a results-driven procurement professional with over 7 years of hands-on experience in strategic sourcing, vendor management, and contract negotiation in the GCC region.</p>
+        <p>At Digital Zone Trading in Doha, I oversee end-to-end procurement operations — from identifying the right vendors to closing cost-efficient contracts that fuel business growth.</p>
+        <p>My approach combines market intelligence, relationship building, and data-driven decision-making to deliver consistent savings without compromising quality.</p>
+      </div>
+      <div class="about-card">
+        <div class="avatar">SK</div>
+        <h3>Shanoob Kizhuparapurath</h3>
+        <div class="role">Procurement Manager · Digital Zone Trading</div>
+        <div class="info-row">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          Doha, Qatar
+        </div>
+        <div class="info-row">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+          Digital Zone Trading
+        </div>
+        <div class="info-row">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          7+ Years in Procurement
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="container">
+    <div class="section-label">Career</div>
+    <h2 class="section-title">Work experience</h2>
+    <div class="exp-list">
+      <div class="exp-item">
+        <div class="exp-date">Present</div>
+        <div class="exp-body">
+          <h3>Procurement Manager</h3>
+          <div class="company">Digital Zone Trading · Doha, Qatar</div>
+          <p>Leading end-to-end procurement operations including strategic sourcing, vendor selection, contract negotiation, and supplier performance management. Delivering consistent cost savings while maintaining quality and supply continuity across all business units.</p>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-date">Previous roles</div>
+        <div class="exp-body">
+          <h3>Senior Procurement Professional</h3>
+          <div class="company">GCC Region · 7+ Years Combined</div>
+          <p>Built deep expertise across vendor management, cost optimization, contract administration, and supply chain coordination in the GCC market. Successfully managed 100+ vendor relationships and negotiated 50+ high-value contracts.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Expertise</div>
+    <h2 class="section-title">Core skills</h2>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="icon">🎯</div>
+        <h4>Strategic Sourcing</h4>
+        <p>Identifying and qualifying the best suppliers for optimal value and reliability</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">🤝</div>
+        <h4>Contract Negotiation</h4>
+        <p>Closing favorable terms that protect business interests and drive cost savings</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">📊</div>
+        <h4>Vendor Management</h4>
+        <p>Building and maintaining strong supplier relationships for long-term value</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">💰</div>
+        <h4>Cost Optimization</h4>
+        <p>Consistently delivering 30%+ savings through smart procurement practices</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">⚡</div>
+        <h4>Risk Management</h4>
+        <p>Proactively identifying and mitigating supply chain and vendor risks</p>
+      </div>
+      <div class="skill-card">
+        <div class="icon">📈</div>
+        <h4>Spend Analysis</h4>
+        <p>Data-driven insights to optimize purchasing decisions and budget allocation</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-text">
+        <div class="section-label">Let's connect</div>
+        <h2 class="section-title">Open to new opportunities</h2>
+        <p>Whether you're looking for a procurement leader, want to discuss vendor strategies, or just want to connect — I'd love to hear from you.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:shanoobkakkur@gmail.com" class="contact-link">
+          <div class="link-icon">✉️</div>
+          <div class="link-body">
+            <div class="link-label">Email</div>
+            <div class="link-value">shanoobkakkur@gmail.com</div>
+          </div>
+        </a>
+        <a href="https://www.linkedin.com/in/shanoob-kp-21335b242/" target="_blank" class="contact-link">
+          <div class="link-icon">in</div>
+          <div class="link-body">
+            <div class="link-label">LinkedIn</div>
+            <div class="link-value">linkedin.com/in/shanoob-kp</div>
+          </div>
+        </a>
+        <a href="#" class="contact-link">
+          <div class="link-icon">📍</div>
+          <div class="link-body">
+            <div class="link-label">Location</div>
+            <div class="link-value">Doha, Qatar</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Shanoob Kizhuparapurath · Procurement Manager · Doha, Qatar
+</footer>
+
+</body>
+</html>
